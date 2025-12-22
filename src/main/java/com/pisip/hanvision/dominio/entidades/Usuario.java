@@ -1,0 +1,79 @@
+package com.pisip.hanvision.dominio.entidades;
+
+public class Usuario {
+
+	private Long idUsuario;
+	private String username;
+	private String passwordHash;
+	private String rol;
+	private Boolean activo;
+	private EstudiosProfesionales estudiosProfesional;
+
+	@Override
+	public String toString() {
+		return "Usuario [idUsuario=" + idUsuario + ", username=" + username + ", passwordHash=" + passwordHash
+				+ ", rol=" + rol + ", activo=" + activo + ", estudiosProfesional=" + estudiosProfesional + "]";
+	}
+
+	
+	public Usuario() {
+	}
+
+	public Usuario(Long idUsuario, String username, String passwordHash, String rol, Boolean activo,
+			EstudiosProfesionales estudiosProfesional) {
+		this.idUsuario = idUsuario;
+		this.username = username;
+		this.passwordHash = passwordHash;
+		this.rol = rol;
+		this.activo = activo;
+		this.estudiosProfesional = estudiosProfesional;
+	}
+
+	public Long getIdUsuario() {
+		return idUsuario;
+	}
+
+	public void setIdUsuario(Long idUsuario) {
+		this.idUsuario = idUsuario;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPasswordHash() {
+		return passwordHash;
+	}
+
+	public void setPasswordHash(String passwordHash) {
+		this.passwordHash = passwordHash;
+	}
+
+	public String getRol() {
+		return rol;
+	}
+
+	public void setRol(String rol) {
+		this.rol = rol;
+	}
+
+	public Boolean getActivo() {
+		return activo;
+	}
+
+	public void setActivo(Boolean activo) {
+		this.activo = activo;
+	}
+
+	public EstudiosProfesionales getEstudiosProfesional() {
+		return estudiosProfesional;
+	}
+
+	public void setEstudiosProfesional(EstudiosProfesionales estudiosProfesional) {
+		this.estudiosProfesional = estudiosProfesional;
+	}
+}

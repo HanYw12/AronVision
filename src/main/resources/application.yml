@@ -1,6 +1,7 @@
 spring:
   application:
     name: hanvision
+
   datasource:
     url: jdbc:postgresql://localhost:5432/pisip
     username: kevin
@@ -9,3 +10,12 @@ spring:
     hikari:
       maximum-pool-size: 5
       connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect

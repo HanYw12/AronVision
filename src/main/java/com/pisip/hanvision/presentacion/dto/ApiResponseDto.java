@@ -3,10 +3,10 @@ package com.pisip.hanvision.presentacion.dto;
 import java.time.LocalDateTime;
 
 public class ApiResponseDto<T> {
-	private LocalDateTime timestamp;
-	private int status;
-	private T message;
-	private String path;
+	public LocalDateTime timestamp;
+	public int status;
+	public T message;
+	public String path;
 
 	public ApiResponseDto(LocalDateTime timestamp, int status, T message, String path) {
 		this.timestamp = timestamp;

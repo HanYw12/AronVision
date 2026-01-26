@@ -1,11 +1,13 @@
 package com.pisip.hanvision.dominio.entidades;
 
+import java.util.Set;
+
 public class Usuario {
 
 	private Long idUsuario;
 	private String username;
 	private String passwordHash;
-	private String rol;
+	private Set<String> rol;
 	private Boolean activo;
 	private EstudiosProfesionales estudiosProfesional;
 
@@ -15,11 +17,10 @@ public class Usuario {
 				+ ", rol=" + rol + ", activo=" + activo + ", estudiosProfesional=" + estudiosProfesional + "]";
 	}
 
-	
 	public Usuario() {
 	}
 
-	public Usuario(Long idUsuario, String username, String passwordHash, String rol, Boolean activo,
+	public Usuario(Long idUsuario, String username, String passwordHash, Set<String> rol, Boolean activo,
 			EstudiosProfesionales estudiosProfesional) {
 		this.idUsuario = idUsuario;
 		this.username = username;
@@ -53,11 +54,11 @@ public class Usuario {
 		this.passwordHash = passwordHash;
 	}
 
-	public String getRol() {
+	public Set<String> getRol() {
 		return rol;
 	}
 
-	public void setRol(String rol) {
+	public void setRol(Set<String> rol) {
 		this.rol = rol;
 	}
 

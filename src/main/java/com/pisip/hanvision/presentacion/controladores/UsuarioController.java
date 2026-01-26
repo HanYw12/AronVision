@@ -29,7 +29,7 @@ public class UsuarioController {
 		this.crearUsuarioCasoUso = crearUsuarioCasoUso;
 	}
 
-	@PostMapping
+	@PostMapping("/crear")
 	public ResponseEntity<ApiResponseDto<UsuarioResponseDto>> crear(@RequestBody UsuarioRequestDto request,
 			HttpServletRequest httpRequest) {
 

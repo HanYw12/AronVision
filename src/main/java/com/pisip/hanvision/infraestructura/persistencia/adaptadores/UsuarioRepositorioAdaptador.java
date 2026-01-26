@@ -22,22 +22,22 @@ public class UsuarioRepositorioAdaptador implements UsuarioRepositorio {
 
     @Override
     public Usuario guardar(Usuario usuario) {
-        var saved = repo.save(mapper.toEntity(usuario));
+        var saved = repo.save(mapper.toEntityJpa(usuario));
         return mapper.toDomain(saved);
     }
 
     @Override
     public Optional<Usuario> buscarPorId(Long id) {
-        return repo.findById(id).map(mapper::aDominio);
+        return repo.findById(id).map(mapper::toDomain);
     }
 
     @Override
     public Optional<Usuario> buscarPorUsername(String username) {
-        return repo.findByUsername(username).map(mapper::aDominio);
+        return repo.findByUsername(username).map(mapper::toDomain);
     }
 
     @Override
     public List<Usuario> listar() {
-        return repo.findAll().stream().map(mapper::aDominio).toList();
+        return repo.findAll().stream().map(mapper::toDomain).toList();
     }
 }

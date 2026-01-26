@@ -27,7 +27,7 @@ import jakarta.persistence.UniqueConstraint;
                columnNames = {"tipo_historia_id", "codigo"}
        )
 )
-public class TipoDetalle {
+public class TipoDetalleJpa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,7 +36,7 @@ public class TipoDetalle {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "tipo_historia_id", nullable = false,
             foreignKey = @ForeignKey(name = "fk_tipo_detalle_tipo_historia"))
-    private TipoHistoria tipoHistoria;
+    private TipoHistoriaJpa tipoHistoria;
 
     @Column(nullable = false, length = 50)
     private String codigo;
@@ -62,7 +62,7 @@ public class TipoDetalle {
     private boolean activo = true;
 
     @OneToMany(mappedBy = "tipoDetalle")
-    private List<HistoriaDetalle> historiaDetalles = new ArrayList<>();
+    private List<HistoriaDetalleJpa> historiaDetalles = new ArrayList<>();
 
     // getters/setters
 }

@@ -23,9 +23,10 @@ import jakarta.servlet.http.HttpServletRequest;
 public class UsuarioController {
 
 	private final CrearUsuarioCasoUso crearUsuarioCasoUso;
-	private final UsuarioDtoMapper mapper = new UsuarioDtoMapper();
+	private final UsuarioDtoMapper mapper;
 
-	public UsuarioController(CrearUsuarioCasoUso crearUsuarioCasoUso) {
+	public UsuarioController(CrearUsuarioCasoUso crearUsuarioCasoUso, UsuarioDtoMapper mapper) {
+		this.mapper = mapper;
 		this.crearUsuarioCasoUso = crearUsuarioCasoUso;
 	}
 

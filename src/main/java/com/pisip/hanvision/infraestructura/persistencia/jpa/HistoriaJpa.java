@@ -20,7 +20,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "hc_historia")
-public class Historia {
+public class HistoriaJpa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,7 +35,7 @@ public class Historia {
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "tipo_historia_id", nullable = false, foreignKey = @ForeignKey(name = "fk_historia_tipo_historia"))
-    private TipoHistoria tipoHistoria;
+    private TipoHistoriaJpa tipoHistoria;
 
     @Column(name = "fecha_atencion", nullable = false)
     private LocalDateTime fechaAtencion = LocalDateTime.now();
@@ -47,7 +47,7 @@ public class Historia {
     private String observacionGeneral;
 
     @OneToMany(mappedBy = "historia", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<HistoriaDetalle> detalles = new ArrayList<>();
+    private List<HistoriaDetalleJpa> detalles = new ArrayList<>();
 
     // getters/setters
 }

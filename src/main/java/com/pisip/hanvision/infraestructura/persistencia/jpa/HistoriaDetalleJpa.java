@@ -24,7 +24,7 @@ import jakarta.persistence.UniqueConstraint;
                 @Index(name = "ix_historia_det_historia", columnList = "historia_id"),
                 @Index(name = "ix_historia_det_tipo_detalle", columnList = "tipo_detalle_id")
         })
-public class HistoriaDetalle {
+public class HistoriaDetalleJpa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,11 +32,11 @@ public class HistoriaDetalle {
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "historia_id", nullable = false, foreignKey = @ForeignKey(name = "fk_historia_detalle_historia"))
-    private Historia historia;
+    private HistoriaJpa historia;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "tipo_detalle_id", nullable = false, foreignKey = @ForeignKey(name = "fk_historia_detalle_tipo_detalle"))
-    private TipoDetalle tipoDetalle;
+    private TipoDetalleJpa tipoDetalle;
 
     // Estrategia "multi-columna" para valores:
     @Column(name = "valor_texto", length = 4000)

@@ -1,5 +1,6 @@
 package com.pisip.hanvision.dominio.entidades;
 
+import java.util.List;
 import java.util.Set;
 
 public class Usuario {
@@ -9,7 +10,7 @@ public class Usuario {
 	private String passwordHash;
 	private Set<String> rol;
 	private Boolean activo;
-	private EstudiosProfesionales estudiosProfesional;
+	private List<EstudiosProfesionales> estudiosProfesional;
 
 	@Override
 	public String toString() {
@@ -21,7 +22,7 @@ public class Usuario {
 	}
 
 	public Usuario(Long idUsuario, String username, String passwordHash, Set<String> rol, Boolean activo,
-			EstudiosProfesionales estudiosProfesional) {
+			List<EstudiosProfesionales> estudiosProfesional) {
 		this.idUsuario = idUsuario;
 		this.username = username;
 		this.passwordHash = passwordHash;
@@ -70,11 +71,11 @@ public class Usuario {
 		this.activo = activo;
 	}
 
-	public EstudiosProfesionales getEstudiosProfesional() {
+	public List<EstudiosProfesionales> getEstudiosProfesional() {
 		return estudiosProfesional;
 	}
 
-	public void setEstudiosProfesional(EstudiosProfesionales estudiosProfesional) {
+	public void setEstudiosProfesional(List<EstudiosProfesionales> estudiosProfesional) {
 		this.estudiosProfesional = estudiosProfesional;
 	}
 }

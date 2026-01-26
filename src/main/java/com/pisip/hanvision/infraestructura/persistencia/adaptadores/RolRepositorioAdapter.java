@@ -4,8 +4,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.stereotype.Repository;
-
 import com.pisip.hanvision.aplicacion.casouso.entrada.RolRepositorio;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.RoleJpa;
 import com.pisip.hanvision.infraestructura.repositorios.RolSpringDataJpaRepository;

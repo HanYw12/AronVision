@@ -13,6 +13,7 @@ public class EstudiosProfesionales {
 	private LocalDate fechaFin;
 	private Boolean enCurso;
 	private String observaciones;
+	private Usuario usuario;
 
 	@Override
 	public String toString() {
@@ -25,7 +26,7 @@ public class EstudiosProfesionales {
 	}
 
 	public EstudiosProfesionales(Long idEstudio, String titulo, String institucion, String nivel, LocalDate fechaInicio,
-			LocalDate fechaFin, Boolean enCurso, String observaciones) {
+			LocalDate fechaFin, Boolean enCurso, String observaciones, Usuario usuario) {
 		this.idEstudio = idEstudio;
 		this.titulo = titulo;
 		this.institucion = institucion;
@@ -34,6 +35,11 @@ public class EstudiosProfesionales {
 		this.fechaFin = fechaFin;
 		this.enCurso = enCurso;
 		this.observaciones = observaciones;
+		this.usuario = usuario;
+	}
+
+	public Usuario getUsuario() {
+		return usuario;
 	}
 
 	public Long getIdEstudio() {
@@ -66,6 +72,10 @@ public class EstudiosProfesionales {
 
 	public void setInstitucion(String institucion) {
 		this.institucion = institucion;
+	}
+
+	public void setUsuario(Usuario usuario) {
+		this.usuario = usuario;
 	}
 
 	public String getNivel() {

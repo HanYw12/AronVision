@@ -29,7 +29,7 @@ public class RoleJpa {
     private String nombre;
 
     @Column(name = "activo", nullable = false)
-    private Boolean activo = true;
+    private Boolean activo;
 
     @OneToMany(mappedBy = "role")
     private Set<UserRoleJpa> userRoles = new HashSet<>();

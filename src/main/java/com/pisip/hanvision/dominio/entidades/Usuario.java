@@ -8,9 +8,9 @@ public class Usuario {
 	private Long idUsuario;
 	private String username;
 	private String passwordHash;
-	private Set<String> rol;
+	private Set<Long> rol;
 	private Boolean activo;
-	private List<EstudiosProfesionales> estudiosProfesional;
+	private List<Long> estudiosProfesional;
 
 	@Override
 	public String toString() {
@@ -21,8 +21,8 @@ public class Usuario {
 	public Usuario() {
 	}
 
-	public Usuario(Long idUsuario, String username, String passwordHash, Set<String> rol, Boolean activo,
-			List<EstudiosProfesionales> estudiosProfesional) {
+	public Usuario(Long idUsuario, String username, String passwordHash, Set<Long> rol, Boolean activo,
+			List<Long> estudiosProfesional) {
 		this.idUsuario = idUsuario;
 		this.username = username;
 		this.passwordHash = passwordHash;
@@ -55,11 +55,11 @@ public class Usuario {
 		this.passwordHash = passwordHash;
 	}
 
-	public Set<String> getRol() {
+	public Set<Long> getRol() {
 		return rol;
 	}
 
-	public void setRol(Set<String> rol) {
+	public void setRol(Set<Long> rol) {
 		this.rol = rol;
 	}
 
@@ -71,11 +71,11 @@ public class Usuario {
 		this.activo = activo;
 	}
 
-	public List<EstudiosProfesionales> getEstudiosProfesional() {
+	public List<Long> getEstudiosProfesional() {
 		return estudiosProfesional;
 	}
 
-	public void setEstudiosProfesional(List<EstudiosProfesionales> estudiosProfesional) {
+	public void setEstudiosProfesional(List<Long> estudiosProfesional) {
 		this.estudiosProfesional = estudiosProfesional;
 	}
 }

@@ -3,10 +3,9 @@ package com.pisip.hanvision.infraestructura.persistencia.adaptadores;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.stereotype.Repository;
-
-import com.pisip.hanvision.aplicacion.casouso.entrada.UsuarioRepositorio;
 import com.pisip.hanvision.dominio.entidades.Usuario;
+import com.pisip.hanvision.dominio.repositorios.UsuarioRepositorio;
+import com.pisip.hanvision.infraestructura.persistencia.jpa.UsuarioJpa;
 import com.pisip.hanvision.infraestructura.persistencia.mapeadores.UsuarioJpaMapper;
 import com.pisip.hanvision.infraestructura.repositorios.UsuarioSpringDataJpaRepository;
 
@@ -22,7 +21,19 @@ public class UsuarioRepositorioAdaptador implements UsuarioRepositorio {
 
     @Override
     public Usuario guardar(Usuario usuario) {
-        var saved = repo.save(mapper.toEntityJpa(usuario));
+        UsuarioJpa entity = mapper.toEntityJpa(usuario);
+
+        // ✅ setear el padre en la relación UserRole
+        if (entity.getUserRoles() != null) {
+            entity.getUserRoles().forEach(ur -> ur.setUser(entity));
+        }
+
+        // ✅ setear el padre en EstudiosProfesionales (si corresponde)
+        if (entity.getEstudiosProfesionales() != null) {
+            entity.getEstudiosProfesionales().forEach(e -> e.setUsuario(entity));
+        }
+
+        UsuarioJpa saved = repo.save(entity);
         return mapper.toDomain(saved);
     }
 

@@ -33,8 +33,5 @@ public class LoginResult {
 
 	public void setMensaje(String mensaje) {
 		this.mensaje = mensaje;
-	}
-	
-	
-
+	}	
 }

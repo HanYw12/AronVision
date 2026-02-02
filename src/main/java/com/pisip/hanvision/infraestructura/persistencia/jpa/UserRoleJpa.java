@@ -33,5 +33,5 @@ public class UserRoleJpa {
     private RoleJpa role;
 
     @Column(name = "activo", nullable = false)
-    private Boolean activo = true;
+    private Boolean activo;
 }

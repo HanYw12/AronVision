@@ -9,10 +9,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.pisip.hanvision.aplicacion.casouso.entrada.LoginCasoUso;
+import com.pisip.hanvision.aplicacion.casouso.entrada.usuario.LoginCasoUso;
 import com.pisip.hanvision.aplicacion.casouso.salida.LoginResult;
-import com.pisip.hanvision.presentacion.dto.ApiResponseDto;
-import com.pisip.hanvision.presentacion.dto.LoginRequestDto;
+import com.pisip.hanvision.presentacion.dto.request.LoginRequestDto;
+import com.pisip.hanvision.presentacion.dto.response.ApiResponseDto;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -39,7 +39,7 @@ public class AuthController {
 
 		return ResponseEntity.ok(response);
 	}
-	
+
 	@PostMapping("/signup")
 	public ResponseEntity<ApiResponseDto<LoginResult>> signup(@RequestBody LoginRequestDto request,
 			HttpServletRequest httpRequest) {

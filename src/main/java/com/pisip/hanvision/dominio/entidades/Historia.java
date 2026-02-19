@@ -7,16 +7,12 @@ import java.util.List;
 public class Historia {
 
     private Long id;
-
-    private Usuario paciente;
+    private Persona paciente;
     private Usuario profesional;
-
     private TipoHistoria tipoHistoria;
-
     private LocalDateTime fechaAtencion;
     private String estado;
     private String observacionGeneral;
-
     private List<HistoriaDetalle> detalles = new ArrayList<>();
 
     public Historia() {
@@ -31,11 +27,11 @@ public class Historia {
         this.id = id;
     }
 
-    public Usuario getPaciente() {
+    public Persona getPaciente() {
         return paciente;
     }
 
-    public void setPaciente(Usuario paciente) {
+    public void setPaciente(Persona paciente) {
         this.paciente = paciente;
     }
 

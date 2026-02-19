@@ -1,11 +1,19 @@
 package com.pisip.hanvision.presentacion.dto.response;
 
+import java.util.List;
 import java.util.Set;
 
+import lombok.Data;
+
+@Data
 public class UsuarioResponseDto {
 	public Long idUsuario;
 	public String username;
-	public Set<Long> rol;
+	public Boolean firstLogin;
+	public String email;
+	public Set<UserRoleResponseDto> rol;
 	public Boolean activo;
-	public Long idEstudio;
+	public List<Long> idEstudio;
+	private PersonaResponseDto persona;
+	private List<HistoriaResponseDto> historiasAtendidas;
 }

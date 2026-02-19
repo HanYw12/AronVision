@@ -8,14 +8,17 @@ import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.Named;
 
 import com.pisip.hanvision.dominio.entidades.Historia;
 import com.pisip.hanvision.dominio.entidades.HistoriaDetalle;
+import com.pisip.hanvision.dominio.entidades.Persona;
 import com.pisip.hanvision.dominio.entidades.TipoDetalle;
 import com.pisip.hanvision.dominio.entidades.TipoHistoria;
 import com.pisip.hanvision.dominio.entidades.Usuario;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.HistoriaDetalleJpa;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.HistoriaJpa;
+import com.pisip.hanvision.infraestructura.persistencia.jpa.PersonaJpa;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.TipoDetalleJpa;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.TipoHistoriaJpa;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.UsuarioJpa;
@@ -28,7 +31,7 @@ public interface HistoriaJpaMapper {
      * JPA → DOMINIO
      * =========================
      */
-    @Mapping(source = "paciente", target = "paciente")
+    @Mapping(target = "paciente", source = "paciente", qualifiedByName = "toPacienteDomain")
     @Mapping(source = "profesional", target = "profesional")
     @Mapping(source = "tipoHistoria", target = "tipoHistoria")
     @Mapping(source = "detalles", target = "detalles")
@@ -38,7 +41,8 @@ public interface HistoriaJpaMapper {
      * =========================
      * DOMINIO → JPA
      * =========================
-     * OJO: detalles NO se mapea aquí, porque necesitamos setear historia en cada detalle.
+     * OJO: detalles NO se mapea aquí, porque necesitamos setear historia en cada
+     * detalle.
      */
     @Mapping(source = "paciente", target = "paciente")
     @Mapping(source = "profesional", target = "profesional")
@@ -77,7 +81,17 @@ public interface HistoriaJpaMapper {
         }
         Usuario u = new Usuario();
         u.setIdUsuario(usuarioJpa.getIdUsuario());
+        u.setUsername(usuarioJpa.getUsername());
         return u;
+    }
+
+    @Named("toPacienteDomain")
+    default Persona idUsuario(PersonaJpa u) {
+        Persona persona = new Persona();
+        persona.setId(u.getId());
+        persona.setNombres(u.getNombres());
+        persona.setApellidos(u.getApellidos());
+        return persona;
     }
 
     /*

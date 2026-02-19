@@ -19,3 +19,17 @@ spring:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
+  mail:
+    host: smtp.gmail.com # O tu proveedor SMTP
+    port: 587
+    username: kevinmvt93@gmail.com # Usar variables de entorno
+    password: swmw wdre vllt yzxr # NUNCA en texto plano
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000 # [citation:10]
+          timeout: 3000
+          writetimeout: 5000

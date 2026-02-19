@@ -20,7 +20,7 @@ public class HistoriaJpa {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "paciente_id", nullable = false, foreignKey = @ForeignKey(name = "fk_historia_paciente"))
-    private UsuarioJpa paciente;
+    private PersonaJpa paciente;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "profesional_id", nullable = false, foreignKey = @ForeignKey(name = "fk_historia_profesional"))
@@ -39,6 +39,6 @@ public class HistoriaJpa {
     @Column(name = "observacion_general", length = 2000)
     private String observacionGeneral;
 
-    @OneToMany(mappedBy = "historia", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "historia", cascade = CascadeType.MERGE, orphanRemoval = true)
     private List<HistoriaDetalleJpa> detalles = new ArrayList<>();
 }

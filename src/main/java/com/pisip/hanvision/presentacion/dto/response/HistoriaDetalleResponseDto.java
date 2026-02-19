@@ -10,7 +10,7 @@ import lombok.Data;
 public class HistoriaDetalleResponseDto {
     private Long id;
     private Long historiaId;
-    private Long tipoDetalleId;
+    private TipoDetalleResponseDto tipoDetalleId;
     private String valorTexto;
     private BigDecimal valorNumero;
     private LocalDate valorFecha;

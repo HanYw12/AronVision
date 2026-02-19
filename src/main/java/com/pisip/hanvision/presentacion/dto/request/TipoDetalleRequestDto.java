@@ -3,12 +3,11 @@ package com.pisip.hanvision.presentacion.dto.request;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.pisip.hanvision.dominio.entidades.HistoriaDetalle;
-
 import lombok.Data;
 
 @Data
 public class TipoDetalleRequestDto {
+    private Long id;
     private Long tipoHistoria;
     private String codigo;
     private String label;
@@ -21,6 +20,6 @@ public class TipoDetalleRequestDto {
     private boolean activo;
 
     // Relación inversa (DOMINIO, no JPA)
-    private List<HistoriaDetalle> historiaDetalles = new ArrayList<>();
+    private List<HistoriaDetalleRequestDto> historiaDetalles = new ArrayList<>();
 
 }

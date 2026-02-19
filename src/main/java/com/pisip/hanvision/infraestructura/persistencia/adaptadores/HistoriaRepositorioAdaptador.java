@@ -28,7 +28,8 @@ public class HistoriaRepositorioAdaptador implements HistoriaRepositorio {
 
     @Override
     public Optional<Historia> buscarPorId(Long id) {
-        return repo.findById(id).map(mapper::toDomain);
+        return repo.findById(id)
+                .map(mapper::toDomain);
     }
 
     @Transactional(readOnly = true)

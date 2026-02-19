@@ -1,7 +1,7 @@
 package com.pisip.hanvision.aplicacion.casouso.entrada.usuario;
 
-import com.pisip.hanvision.aplicacion.casouso.salida.LoginResult;
+import com.pisip.hanvision.dominio.entidades.Usuario;
 
 public interface LoginCasoUso {
-	LoginResult ejecutar(String email, String password);
+	Usuario ejecutar(String email, String password);
 }

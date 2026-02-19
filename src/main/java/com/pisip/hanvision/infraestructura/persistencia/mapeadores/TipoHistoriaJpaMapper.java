@@ -15,7 +15,7 @@ import com.pisip.hanvision.infraestructura.persistencia.jpa.HistoriaJpa;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.TipoDetalleJpa;
 import com.pisip.hanvision.infraestructura.persistencia.jpa.TipoHistoriaJpa;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = { TipoDetalleJpaMapper.class })
 public interface TipoHistoriaJpaMapper {
 
     /*
@@ -24,17 +24,12 @@ public interface TipoHistoriaJpaMapper {
      * =========================
      * Evitamos mapear historias/detalles completos para no caer en ciclos y LAZY.
      */
-    @Mapping(target = "detalles", ignore = true)
+
+    @Mapping(target = "detalles", source = "detalles")
     @Mapping(target = "historias", ignore = true)
     TipoHistoria toDomain(TipoHistoriaJpa entity);
 
-    /*
-     * =========================
-     * DOMINIO -> JPA (BASE)
-     * =========================
-     * Igual: no metemos listas por defecto.
-     */
-    @Mapping(target = "detalles", ignore = true)
+    @Mapping(target = "detalles", source = "detalles")
     @Mapping(target = "historias", ignore = true)
     TipoHistoriaJpa toEntityJpa(TipoHistoria domain);
 
@@ -94,16 +89,6 @@ public interface TipoHistoriaJpaMapper {
         // dom.setFechaAtencion(h.getFechaAtencion());
         // dom.setEstado(h.getEstado());
         return dom;
-    }
-
-    default TipoHistoriaJpa toEntityJpaWithDetalles(TipoHistoria domain) {
-        if (domain == null)
-            return null;
-
-        TipoHistoriaJpa th = toEntityJpa(domain);
-        // IMPORTANTE: setear detalles + backreference
-        th.setDetalles(tipoDetallesToJpa(domain.getDetalles(), th));
-        return th;
     }
 
     /*

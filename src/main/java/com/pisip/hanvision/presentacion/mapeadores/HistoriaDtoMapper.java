@@ -5,15 +5,20 @@ import java.util.List;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
 import com.pisip.hanvision.dominio.entidades.Historia;
 import com.pisip.hanvision.dominio.entidades.HistoriaDetalle;
+import com.pisip.hanvision.dominio.entidades.Persona;
 import com.pisip.hanvision.dominio.entidades.TipoDetalle;
 import com.pisip.hanvision.dominio.entidades.TipoHistoria;
 import com.pisip.hanvision.dominio.entidades.Usuario;
 import com.pisip.hanvision.presentacion.dto.request.HistoriaRequestDto;
 import com.pisip.hanvision.presentacion.dto.response.HistoriaDetalleResponseDto;
 import com.pisip.hanvision.presentacion.dto.response.HistoriaResponseDto;
+import com.pisip.hanvision.presentacion.dto.response.TipoDetalleResponseDto;
+import com.pisip.hanvision.presentacion.dto.response.TipoHistoriaResponseDto;
+import com.pisip.hanvision.presentacion.dto.response.UsuarioResponseDto;
 
 @Mapper(componentModel = "spring")
 public interface HistoriaDtoMapper {
@@ -21,8 +26,7 @@ public interface HistoriaDtoMapper {
     // =========================
     // Request -> Dominio
     // =========================
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "paciente", expression = "java(usuarioDesdeId(dto.getPacienteId()))")
+    @Mapping(target = "paciente", expression = "java(personaDesdeId(dto.getPacienteId()))")
     @Mapping(target = "profesional", expression = "java(usuarioDesdeId(dto.getProfesionalId()))")
     @Mapping(target = "tipoHistoria", expression = "java(tipoHistoriaDesdeId(dto.getTipoHistoriaId()))")
     @Mapping(target = "detalles", expression = "java(detallesRequestADominio(dto.getDetalles()))")
@@ -31,9 +35,9 @@ public interface HistoriaDtoMapper {
     // =========================
     // Dominio -> Response
     // =========================
-    @Mapping(target = "pacienteId", expression = "java(idUsuario(h.getPaciente()))")
-    @Mapping(target = "profesionalId", expression = "java(idUsuario(h.getProfesional()))")
-    @Mapping(target = "tipoHistoriaId", expression = "java(idTipoHistoria(h.getTipoHistoria()))")
+    @Mapping(target = "pacienteId", source = "paciente")
+    @Mapping(target = "profesionalId", source = "profesional", qualifiedByName = "idUsuario")
+    @Mapping(target = "tipoHistoriaId", source = "tipoHistoria  ", qualifiedByName = "idTipoHistoria")
     @Mapping(target = "detalles", expression = "java(detallesDominioADto(h.getDetalles()))")
     HistoriaResponseDto aDto(Historia h);
 
@@ -48,6 +52,14 @@ public interface HistoriaDtoMapper {
         return u;
     }
 
+    default Persona personaDesdeId(Long id) {
+        if (id == null)
+            return null;
+        Persona u = new Persona();
+        u.setId(id);
+        return u;
+    }
+
     default TipoHistoria tipoHistoriaDesdeId(Long id) {
         if (id == null)
             return null;
@@ -56,12 +68,27 @@ public interface HistoriaDtoMapper {
         return th;
     }
 
-    default Long idUsuario(Usuario u) {
-        return (u == null) ? null : u.getIdUsuario();
+    @Named("idUsuario")
+    default UsuarioResponseDto idUsuario(Usuario u) {
+        UsuarioResponseDto usuario = new UsuarioResponseDto();
+        usuario.setIdUsuario(u.getIdUsuario());
+        usuario.setUsername(u.getUsername());
+        return usuario;
     }
 
-    default Long idTipoHistoria(TipoHistoria th) {
-        return (th == null) ? null : th.getId();
+    default Long idPersona(Persona u) {
+        return (u == null) ? null : u.getId();
+    }
+
+    @Named("idTipoHistoria")
+    default TipoHistoriaResponseDto idTipoHistoria(TipoHistoria th) {
+        TipoHistoriaResponseDto tipoHistoriaResponseDto = new TipoHistoriaResponseDto();
+        tipoHistoriaResponseDto.setId(th.getId());
+        tipoHistoriaResponseDto.setNombre(th.getNombre());
+        tipoHistoriaResponseDto.setCodigo(th.getCodigo());
+        tipoHistoriaResponseDto.setActivo(th.getActivo());
+
+        return tipoHistoriaResponseDto;
     }
 
     /**
@@ -88,7 +115,9 @@ public interface HistoriaDtoMapper {
 
             if (d.getTipoDetalleId() != null) {
                 TipoDetalle td = new TipoDetalle();
-                td.setId(d.getTipoDetalleId());
+                td.setId(d.getTipoDetalleId().getId());
+                td.setLabel(d.getTipoDetalleId().getLabel());
+                td.setTipoDato(d.getTipoDetalleId().getTipoDato());
                 hd.setTipoDetalle(td);
             }
 
@@ -106,8 +135,13 @@ public interface HistoriaDtoMapper {
             HistoriaDetalleResponseDto dto = new HistoriaDetalleResponseDto();
             dto.setId(d.getId());
 
-            dto.setTipoDetalleId(d.getTipoDetalle() != null ? d.getTipoDetalle().getId() : null);
-
+            if (d.getTipoDetalle() != null) {
+                TipoDetalleResponseDto td = new TipoDetalleResponseDto();
+                td.setId(d.getTipoDetalle().getId());
+                td.setLabel(d.getTipoDetalle().getLabel());
+                td.setTipoDato(d.getTipoDetalle().getTipoDato());
+                dto.setTipoDetalleId(td);
+            }
             dto.setValorTexto(d.getValorTexto());
             dto.setValorNumero(d.getValorNumero());
             dto.setValorFecha(d.getValorFecha());

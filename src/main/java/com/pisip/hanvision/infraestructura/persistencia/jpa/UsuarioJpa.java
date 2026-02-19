@@ -21,8 +21,14 @@ public class UsuarioJpa {
 	@Column(name = "username", nullable = false, unique = true, length = 80)
 	private String username;
 
+	@Column(name = "email", nullable = false, length = 80)
+	private String email;
+
 	@Column(name = "password_hash", nullable = false)
 	private String passwordHash;
+
+	@Column(name = "first_login")
+	private Boolean firstLogin;
 
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<UserRoleJpa> userRoles;

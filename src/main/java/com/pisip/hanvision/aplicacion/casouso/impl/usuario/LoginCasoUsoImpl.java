@@ -6,6 +6,7 @@ import com.pisip.hanvision.aplicacion.casouso.salida.LoginResult;
 import com.pisip.hanvision.aplicacion.excepciones.ReglaNegocioException;
 import com.pisip.hanvision.dominio.entidades.Usuario;
 import com.pisip.hanvision.dominio.repositorios.UsuarioRepositorio;
+import com.pisip.hanvision.presentacion.dto.response.UsuarioResponseDto;
 
 public class LoginCasoUsoImpl implements LoginCasoUso {
 
@@ -18,15 +19,18 @@ public class LoginCasoUsoImpl implements LoginCasoUso {
 	}
 
 	@Override
-	public LoginResult ejecutar(String username, String password) {
+	public Usuario ejecutar(String username, String password) {
 
 		Usuario usuario = usuarioRepositorio.buscarPorUsername(username)
 				.orElseThrow(() -> new ReglaNegocioException("Credenciales inválidas"));
-
-		if (!passwordEncoder.validate(password, usuario.getPasswordHash())) {
-			return new LoginResult(false, null, "Credenciales inválidas");
+		if (usuario.getActivo() != true) {
+			return null;
 		}
-
-		return new LoginResult(true, "cambiar xD", "Login exitoso");
+		if (!passwordEncoder.validate(password, usuario.getPasswordHash())) {
+			return null;
+			// return new LoginResult(false, null, "Credenciales inválidas");
+		}
+		return usuario;
+		// return new LoginResult(true, "cambiar xD", "Login exitoso");
 	}
 }

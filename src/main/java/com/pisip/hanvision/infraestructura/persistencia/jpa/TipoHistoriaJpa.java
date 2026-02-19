@@ -38,6 +38,9 @@ public class TipoHistoriaJpa {
     @Column(nullable = false)
     private boolean activo;
 
+    @Column()
+    private String usuario;
+
     @OneToMany(mappedBy = "tipoHistoria", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TipoDetalleJpa> detalles = new ArrayList<>();
 

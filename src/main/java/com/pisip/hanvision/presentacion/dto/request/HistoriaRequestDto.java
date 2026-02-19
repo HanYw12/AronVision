@@ -9,6 +9,7 @@ import lombok.Data;
 
 @Data
 public class HistoriaRequestDto {
+    private Long id;
     private Long pacienteId;
     private Long profesionalId;
     private Long tipoHistoriaId;

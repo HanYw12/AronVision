@@ -24,14 +24,14 @@ public class UsuarioRepositorioAdaptador implements UsuarioRepositorio {
         UsuarioJpa entity = mapper.toEntityJpa(usuario);
 
         // ✅ setear el padre en la relación UserRole
-        if (entity.getUserRoles() != null) {
-            entity.getUserRoles().forEach(ur -> ur.setUser(entity));
-        }
+        // if (entity.getUserRoles() != null) {
+        // entity.getUserRoles().forEach(ur -> ur.setUser(entity));
+        // }
 
-        // ✅ setear el padre en EstudiosProfesionales (si corresponde)
-        if (entity.getEstudiosProfesionales() != null) {
-            entity.getEstudiosProfesionales().forEach(e -> e.setUsuario(entity));
-        }
+        // // ✅ setear el padre en EstudiosProfesionales (si corresponde)
+        // if (entity.getEstudiosProfesionales() != null) {
+        // entity.getEstudiosProfesionales().forEach(e -> e.setUsuario(entity));
+        // }
 
         UsuarioJpa saved = repo.save(entity);
         return mapper.toDomain(saved);
@@ -39,7 +39,8 @@ public class UsuarioRepositorioAdaptador implements UsuarioRepositorio {
 
     @Override
     public Optional<Usuario> buscarPorId(Long id) {
-        return repo.findById(id).map(mapper::toDomain);
+        return repo.findById(id)
+                .map(mapper::toDomain);
     }
 
     @Override

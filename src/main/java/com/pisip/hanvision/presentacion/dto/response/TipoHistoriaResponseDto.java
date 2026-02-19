@@ -3,8 +3,6 @@ package com.pisip.hanvision.presentacion.dto.response;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.pisip.hanvision.dominio.entidades.Historia;
-
 import lombok.Data;
 
 @Data
@@ -14,7 +12,8 @@ public class TipoHistoriaResponseDto {
     private String nombre;
     private String descripcion;
     private boolean activo;
+    private String usuario;
     private List<TipoDetalleResponseDto> detalles = new ArrayList<>();
-    private List<Historia> historias = new ArrayList<>();
+    private List<HistoriaResponseDto> historias = new ArrayList<>();
 
 }

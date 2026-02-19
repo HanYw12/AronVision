@@ -31,77 +31,84 @@ import jakarta.servlet.http.HttpServletRequest;
 @RequestMapping("/api/historias")
 public class HistoriaController {
 
-    private final CrearHistoriaCasoUso crear;
-    private final ListarHistoriasCasoUso listar;
-    private final BuscarHistoriaPorIdCasoUso buscarPorId;
-    private final ActualizarHistoriaCasoUso actualizar;
-    private final EliminarHistoriaCasoUso eliminar;
+        private final CrearHistoriaCasoUso crear;
+        private final ListarHistoriasCasoUso listar;
+        private final BuscarHistoriaPorIdCasoUso buscarPorId;
+        private final ActualizarHistoriaCasoUso actualizar;
+        private final EliminarHistoriaCasoUso eliminar;
 
-    private final HistoriaDtoMapper mapper;
+        private final HistoriaDtoMapper mapper;
 
-    public HistoriaController(
-            CrearHistoriaCasoUso crear,
-            ListarHistoriasCasoUso listar,
-            BuscarHistoriaPorIdCasoUso buscarPorId,
-            ActualizarHistoriaCasoUso actualizar,
-            EliminarHistoriaCasoUso eliminar,
-            HistoriaDtoMapper mapper) {
-        this.crear = crear;
-        this.listar = listar;
-        this.buscarPorId = buscarPorId;
-        this.actualizar = actualizar;
-        this.eliminar = eliminar;
-        this.mapper = mapper;
-    }
+        public HistoriaController(
+                        CrearHistoriaCasoUso crear,
+                        ListarHistoriasCasoUso listar,
+                        BuscarHistoriaPorIdCasoUso buscarPorId,
+                        ActualizarHistoriaCasoUso actualizar,
+                        EliminarHistoriaCasoUso eliminar,
+                        HistoriaDtoMapper mapper) {
+                this.crear = crear;
+                this.listar = listar;
+                this.buscarPorId = buscarPorId;
+                this.actualizar = actualizar;
+                this.eliminar = eliminar;
+                this.mapper = mapper;
+        }
 
-    @PostMapping("/crear")
-    public ResponseEntity<ApiResponseDto<HistoriaResponseDto>> crear(
-            @RequestBody HistoriaRequestDto request,
-            HttpServletRequest httpRequest) {
-        Historia dominio = mapper.aDominio(request);
-        Historia creado = crear.ejecutar(dominio);
-        var dto = mapper.aDto(creado);  
+        @PostMapping("/crear")
+        public ResponseEntity<ApiResponseDto<HistoriaResponseDto>> crear(
+                        @RequestBody HistoriaRequestDto request,
+                        HttpServletRequest httpRequest) {
+                if (request.getFechaAtencion() == null) {
+                        request.setFechaAtencion(LocalDateTime.now());
+                }
+                Historia dominio = mapper.aDominio(request);
+                Historia creado = crear.ejecutar(dominio);
+                var dto = mapper.aDto(creado);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(
-                new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.CREATED.value(), dto,
-                        httpRequest.getRequestURI()));
-    }
+                return ResponseEntity.status(HttpStatus.CREATED).body(
+                                new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.CREATED.value(), dto,
+                                                httpRequest.getRequestURI()));
+        }
 
-    @GetMapping("/listar")
-    public ResponseEntity<ApiResponseDto<List<HistoriaResponseDto>>> listar(HttpServletRequest httpRequest) {
-        var data = listar.ejecutar().stream().map(mapper::aDto).toList();
-        return ResponseEntity.ok(
-                new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), data, httpRequest.getRequestURI()));
-    }
+        @GetMapping("/listar")
+        public ResponseEntity<ApiResponseDto<List<HistoriaResponseDto>>> listar(HttpServletRequest httpRequest) {
+                var data = listar.ejecutar().stream().map(mapper::aDto).toList();
+                return ResponseEntity.ok(
+                                new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), data,
+                                                httpRequest.getRequestURI()));
+        }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponseDto<HistoriaResponseDto>> buscarPorId(
-            @PathVariable Long id,
-            HttpServletRequest httpRequest) {
-        var h = buscarPorId.ejecutar(id);
-        var dto = mapper.aDto(h);
-        return ResponseEntity
-                .ok(new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), dto, httpRequest.getRequestURI()));
-    }
+        @GetMapping("/{id}")
+        public ResponseEntity<ApiResponseDto<HistoriaResponseDto>> buscarPorId(
+                        @PathVariable Long id,
+                        HttpServletRequest httpRequest) {
+                Historia h = buscarPorId.ejecutar(id);
+                HistoriaResponseDto dto = mapper.aDto(h);
+                return ResponseEntity
+                                .ok(new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), dto,
+                                                httpRequest.getRequestURI()));
+        }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<ApiResponseDto<HistoriaResponseDto>> actualizar(
-            @PathVariable Long id,
-            @RequestBody HistoriaRequestDto request,
-            HttpServletRequest httpRequest) {
-        Historia cambios = mapper.aDominio(request);
-        Historia actualizado = actualizar.ejecutar(id, cambios);
-        var dto = mapper.aDto(actualizado);
-        return ResponseEntity
-                .ok(new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), dto, httpRequest.getRequestURI()));
-    }
+        @PutMapping("/{id}")
+        public ResponseEntity<ApiResponseDto<HistoriaResponseDto>> actualizar(
+                        @PathVariable Long id,
+                        @RequestBody HistoriaRequestDto request,
+                        HttpServletRequest httpRequest) {
+                Historia cambios = mapper.aDominio(request);
+                Historia actualizado = actualizar.ejecutar(id, cambios);
+                var dto = mapper.aDto(actualizado);
+                return ResponseEntity
+                                .ok(new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), dto,
+                                                httpRequest.getRequestURI()));
+        }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponseDto<Void>> eliminar(
-            @PathVariable Long id,
-            HttpServletRequest httpRequest) {
-        eliminar.ejecutar(id);
-        return ResponseEntity.ok(
-                new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), null, httpRequest.getRequestURI()));
-    }
+        @DeleteMapping("/{id}")
+        public ResponseEntity<ApiResponseDto<Void>> eliminar(
+                        @PathVariable Long id,
+                        HttpServletRequest httpRequest) {
+                eliminar.ejecutar(id);
+                return ResponseEntity.ok(
+                                new ApiResponseDto<>(LocalDateTime.now(), HttpStatus.OK.value(), null,
+                                                httpRequest.getRequestURI()));
+        }
 }

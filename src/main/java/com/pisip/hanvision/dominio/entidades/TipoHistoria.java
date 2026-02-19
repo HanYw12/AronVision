@@ -8,6 +8,7 @@ public class TipoHistoria {
     private Long id;
     private String codigo;
     private String nombre;
+    private String usuario;
     private String descripcion;
     private boolean activo;
     private List<TipoDetalle> detalles = new ArrayList<>();
@@ -16,20 +17,13 @@ public class TipoHistoria {
     public TipoHistoria() {
     }
 
-    public TipoHistoria(Long id, String codigo, String nombre, String descripcion, boolean activo) {
+    public TipoHistoria(Long id, String codigo, String nombre, String descripcion, boolean activo, String usuario) {
         this.id = id;
         this.codigo = codigo;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.activo = activo;
-    }
-
-    // Opcional: constructor sin id (para crear)
-    public TipoHistoria(String codigo, String nombre, String descripcion, boolean activo) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.activo = activo;
+        this.usuario = usuario;
     }
 
     public Long getId() {
@@ -60,6 +54,10 @@ public class TipoHistoria {
         return historias;
     }
 
+    public String getUsuario() {
+        return usuario;
+    }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -86,5 +84,9 @@ public class TipoHistoria {
 
     public void setHistorias(List<Historia> historias) {
         this.historias = (historias != null) ? historias : new ArrayList<>();
+    }
+
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
     }
 }
